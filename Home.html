@@ -197,32 +197,35 @@
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
         
         <script>
-            // 1. Inisialisasi AOS
-            AOS.init({
-                duration: 1000,
-                once: true,
-                startEvent: 'load', 
-            });
+    // Pastikan kode berjalan setelah semua aset (gambar/css) selesai dimuat
+    window.addEventListener("load", function() {
+        var loader = document.getElementById("preloader");
 
-            // 2. Logika Loading dengan Jeda (Fake Delay)
-            window.addEventListener("load", function() {
-                var loader = document.getElementById("preloader");
+        // Tahap 1: Jeda sebentar (750ms) agar user sempat lihat logo loading (opsional)
+        setTimeout(function() {
+            
+            // Tahap 2: Mulai hilangkan preloader (efek fade out)
+            loader.style.opacity = "0";
 
-                // JEDA PAKSA 2000ms (2 Detik)
-                setTimeout(function() {
-                    
-                    // Hilangkan opacity (memudar)
-                    loader.style.opacity = "0";
+            // Tahap 3: Tunggu efek transisi CSS selesai (misal 1 detik)
+            setTimeout(function(){
+                
+                // Hapus preloader dari layar sepenuhnya
+                loader.style.display = "none";
+                
+                // --- KUNCI PERBAIKAN ---
+                // Inisialisasi AOS HANYA SETELAH preloader benar-benar hilang.
+                // Ini menjamin animasi dilihat oleh user dari detik ke-0.
+                AOS.init({
+                    duration: 1000,
+                    once: true,
+                });
+                
+            }, 1000); // Sesuaikan angka ini dengan durasi transition di CSS #preloader
 
-                    // Hapus elemen setelah transisi selesai
-                    setTimeout(function(){
-                        loader.style.display = "none";
-                        AOS.refresh(); 
-                    }, 1000); 
-
-                }, 750); // <-- INI BAGIAN YANG DITAMBAHKAN
-            });
-        </script>
+        }, 750); 
+    });
+</script>
 
     </body>
 </html>

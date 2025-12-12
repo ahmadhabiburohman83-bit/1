@@ -6,11 +6,13 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="assets/css/main.css">
+    
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
     <link rel="icon" href="images/LOGO-K3-TRANSPARANT.png" type="image/png">
     <link rel="shortcut icon" href="images/LOGO-K3-TRANSPARANT.png" type="image/png">
 
     <style>
+        /* --- CSS Preloader --- */
         #preloader {
             position: fixed;
             top: 0;
@@ -18,12 +20,17 @@
             width: 100%;
             height: 100%;
             background-color: #ffffff;
-            z-index: 9999;
+            
+            /* Z-Index Maksimal agar menutup menu navigasi */
+            z-index: 2147483647; 
+            
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.5s ease;
+            transition: opacity 1s ease-out; /* Durasi memudar halus */
         }
+
+        /* --- Animasi Spinner --- */
         .spinner {
             width: 50px;
             height: 50px;
@@ -32,6 +39,7 @@
             border-radius: 50%;
             animation: putar 1s linear infinite;
         }
+
         @keyframes putar {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -52,7 +60,7 @@
                 <a href="generic.html">UU K3</a>
                 <a href="Masalah.html">MASALAH K3</a>
                 <a href="PENANGANAN.html">CARA PENANGANAN K3</a>
-                <a href="KONTAK.html">KONTAK/NAMA_GRUP</a>
+                <a href="KONTAK.html">KONTAK</a>
             </nav>
             <a href="#navPanel" class="navPanelToggle"><span class="fa fa-bars"></span></a>
         </div>
@@ -87,7 +95,8 @@
                         Kurangnya Pemahaman Regulasi: Perusahaan tidak memahami atau tidak mengikuti peraturan K3 terbaru yang ditetapkan oleh pemerintah. Sanksi yang Kurang Tegas: Sanksi internal terhadap pelanggaran K3 oleh pekerja atau sanksi eksternal dari pemerintah dirasa kurang efektif. Untuk mengatasi masalah K3, perusahaan harus menerapkan pendekatan holistik, mulai dari memperkuat komitmen manajemen, membangun budaya kerja yang aman, hingga memastikan pengendalian teknis di lapangan berjalan dengan baik.
                     </p>
                     
-                    <p> </p> <div class="flex flex-2">
+                    <p> </p> 
+                    <div class="flex flex-2">
                         <article data-aos="fade-right">
                             <div class="image fit">
                                 <header>
@@ -135,19 +144,30 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // 1. Inisialisasi AOS
+        // 1. Inisialisasi AOS (Tunggu Load)
         AOS.init({
             duration: 1000,
             once: true,
+            startEvent: 'load', 
         });
 
-        // 2. Script Penghilang Loading
+        // 2. Logic Loading dengan FAKE DELAY
         window.addEventListener("load", function() {
-            const loader = document.getElementById("preloader");
-            loader.style.opacity = "0";
-            setTimeout(function(){
-                loader.style.display = "none";
-            }, 500);
+            var loader = document.getElementById("preloader");
+
+            // Tahan dulu selama 2000ms (2 Detik) baru mulai fade out
+            setTimeout(function() {
+                
+                // Mulai memudar (Opacity 0)
+                loader.style.opacity = "0";
+
+                // Hapus dari layar setelah transisi selesai (1000ms sesuai CSS)
+                setTimeout(function(){
+                    loader.style.display = "none";
+                    AOS.refresh(); 
+                }, 1000); 
+
+            }, 250); // <-- Delay 2 Detik
         });
     </script>
 

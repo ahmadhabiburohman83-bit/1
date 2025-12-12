@@ -3,7 +3,6 @@
     <head>
         <title>HOME</title>
         <meta charset="utf-8">
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="assets/css/main.css">
         <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
@@ -11,36 +10,40 @@
         <link rel="shortcut icon" href="images/LOGO-K3-TRANSPARANT.png" type="image/png">
 
         <style>
-            /* 1. Layar Penutup (Background Putih Full Layar) */
+            /* --- 1. CSS Preloader (Loading Screen) --- */
             #preloader {
                 position: fixed;
                 top: 0;
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background-color: #ffffff; /* Warna background loading */
-                z-index: 9999; /* Pastikan dia di atas segalanya */
+                background-color: #ffffff;
+                
+                /* Z-Index Maksimal agar menutup menu navigasi */
+                z-index: 2147483647; 
+                
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                transition: opacity 0.5s ease; /* Efek memudar saat hilang */
+                transition: opacity 1s ease-out; /* Durasi efek memudar */
             }
 
-            /* 2. Animasi Lingkaran Berputar (Spinner) */
+            /* --- 2. Animasi Spinner --- */
             .spinner {
                 width: 50px;
                 height: 50px;
-                border: 5px solid #f3f3f3; /* Warna abu-abu muda */
-                border-top: 5px solid #3498db; /* Warna biru utama (bisa diganti) */
+                border: 5px solid #e0e0e0; 
+                border-top: 5px solid #3498db; 
                 border-radius: 50%;
                 animation: putar 1s linear infinite;
             }
 
-            /* Definisi gerakan putar */
             @keyframes putar {
                 0% { transform: rotate(0deg); }
                 100% { transform: rotate(360deg); }
             }
+            
+            body { margin: 0; }
         </style>
 
     </head>
@@ -58,14 +61,14 @@
                     <a href="generic.html">UU K3</a>
                     <a href="Masalah.html">MASALAH K3</a>
                     <a href="PENANGANAN.html">CARA PENANGANAN K3</a>
-                    <a href="KONTAK.html">KONTAK/NAMA_GRUP</a>
+                    <a href="KONTAK.html">KONTAK</a>
                 </nav>
                 <a href="#navPanel" class="navPanelToggle"><span class="fa fa-bars"></span></a>
             </div>
         </header>
 
         <section id="banner">
-            <h1 data-aos="fade-down" data-aos-duration="1200">Selamat Datang di Website K3</h1>
+            <h1 data-aos="fade-down" data-aos-duration="1200" data-aos-delay="200">Selamat Datang di Website K3</h1>
             <p data-aos="fade-up" data-aos-delay="400">Meningkatkan Keselamatan dan Kesehatan Kerja untuk lingkungan kerja yang aman, sehat, dan produktif.</p>
         </section>
 
@@ -194,24 +197,30 @@
         <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
         
         <script>
-            // 1. Inisialisasi Animasi AOS
+            // 1. Inisialisasi AOS
             AOS.init({
                 duration: 1000,
                 once: true,
+                startEvent: 'load', 
             });
 
-            // 2. Script Preloader (Penghilang Loading)
-            // 'window.addEventListener("load")' artinya tunggu sampai semua gambar & script selesai dimuat
+            // 2. Logika Loading dengan Jeda (Fake Delay)
             window.addEventListener("load", function() {
-                const loader = document.getElementById("preloader");
-                
-                // Ubah opacity jadi 0 (transparan)
-                loader.style.opacity = "0";
+                var loader = document.getElementById("preloader");
 
-                // Setelah 0.5 detik (sesuai transition css), hapus elemen dari layar agar bisa di-klik
-                setTimeout(function(){
-                    loader.style.display = "none";
-                }, 500);
+                // JEDA PAKSA 2000ms (2 Detik)
+                setTimeout(function() {
+                    
+                    // Hilangkan opacity (memudar)
+                    loader.style.opacity = "0";
+
+                    // Hapus elemen setelah transisi selesai
+                    setTimeout(function(){
+                        loader.style.display = "none";
+                        AOS.refresh(); 
+                    }, 1000); 
+
+                }, 750); // <-- INI BAGIAN YANG DITAMBAHKAN
             });
         </script>
 

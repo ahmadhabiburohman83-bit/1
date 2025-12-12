@@ -12,6 +12,7 @@
     <link rel="shortcut icon" href="images/LOGO-K3-TRANSPARANT.png" type="image/png">
 
     <style>
+        /* --- CSS Preloader (Loading Screen) --- */
         #preloader {
             position: fixed;
             top: 0;
@@ -19,12 +20,17 @@
             width: 100%;
             height: 100%;
             background-color: #ffffff;
-            z-index: 9999;
+            
+            /* Z-INDEX TERTINGGI (Fix agar menutupi menu) */
+            z-index: 2147483647; 
+            
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.5s ease;
+            transition: opacity 1s ease-out; /* Durasi memudar halus */
         }
+
+        /* --- Animasi Spinner --- */
         .spinner {
             width: 50px;
             height: 50px;
@@ -33,6 +39,7 @@
             border-radius: 50%;
             animation: putar 1s linear infinite;
         }
+
         @keyframes putar {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -53,7 +60,7 @@
                 <a href="generic.html">UU K3</a>
                 <a href="Masalah.html">MASALAH K3</a>
                 <a href="PENANGANAN.html">CARA PENANGANAN K3</a>
-                <a href="KONTAK.html">KONTAK/NAMA_GRUP</a>
+                <a href="KONTAK.html">KONTAK</a>
             </nav>
             <a href="#navPanel" class="navPanelToggle"><span class="fa fa-bars"></span></a>
         </div>
@@ -94,7 +101,8 @@
                         Tinjauan Manajemen: Secara berkala, manajemen meninjau keseluruhan kinerja K3 untuk memastikan keberlanjutan dan perbaikan yang terus menerus (Continuous Improvement). Tindakan Korektif dan Preventif: Melakukan perbaikan berdasarkan hasil audit, investigasi kecelakaan, atau temuan tinjauan manajemen.
                     </p>
                     
-                    <p></p> <div class="flex flex-2">
+                    <p></p> 
+                    <div class="flex flex-2">
                         
                         <article data-aos="fade-right">
                             <div class="image fit">
@@ -143,20 +151,32 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // 1. Inisialisasi AOS
+        // 1. Inisialisasi AOS (Tunggu Load)
         AOS.init({
             duration: 1000,
             once: true,
+            startEvent: 'load', 
         });
 
-        // 2. Script Penghilang Loading
+        // 2. Logic Loading dengan FAKE DELAY
         window.addEventListener("load", function() {
-            const loader = document.getElementById("preloader");
-            loader.style.opacity = "0";
-            setTimeout(function(){
-                loader.style.display = "none";
-            }, 500);
+            var loader = document.getElementById("preloader");
+
+            // Tahan dulu selama 2000ms (2 Detik) baru mulai fade out
+            setTimeout(function() {
+                
+                // Mulai memudar (Opacity 0)
+                loader.style.opacity = "0";
+
+                // Hapus dari layar setelah transisi selesai (1000ms sesuai CSS)
+                setTimeout(function(){
+                    loader.style.display = "none";
+                    AOS.refresh(); 
+                }, 1000); 
+
+            }, 250); // <-- Delay 2 Detik
         });
     </script>
+
 </body>
 </html>

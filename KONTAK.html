@@ -170,30 +170,33 @@
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    // 1. Inisialisasi AOS (Tunggu Load)
-    AOS.init({
-        duration: 1000,
-        once: true,
-        startEvent: 'load', 
-    });
-
-    // 2. Logic Loading dengan FAKE DELAY
+    // Pastikan kode berjalan setelah semua aset (gambar/css) selesai dimuat
     window.addEventListener("load", function() {
         var loader = document.getElementById("preloader");
 
-        // Tahan dulu selama 2000ms (2 Detik) baru mulai fade out
+        // Tahap 1: Jeda sebentar (750ms) agar user sempat lihat logo loading (opsional)
         setTimeout(function() {
             
-            // Mulai memudar (Opacity 0)
+            // Tahap 2: Mulai hilangkan preloader (efek fade out)
             loader.style.opacity = "0";
 
-            // Hapus dari layar setelah transisi selesai (1000ms sesuai CSS)
+            // Tahap 3: Tunggu efek transisi CSS selesai (misal 1 detik)
             setTimeout(function(){
+                
+                // Hapus preloader dari layar sepenuhnya
                 loader.style.display = "none";
-                AOS.refresh(); 
-            }, 1000); 
+                
+                // --- KUNCI PERBAIKAN ---
+                // Inisialisasi AOS HANYA SETELAH preloader benar-benar hilang.
+                // Ini menjamin animasi dilihat oleh user dari detik ke-0.
+                AOS.init({
+                    duration: 1000,
+                    once: true,
+                });
+                
+            }, 1000); // Sesuaikan angka ini dengan durasi transition di CSS #preloader
 
-        }, 250); // <-- Fake Delay 2 detik
+        }, 750); 
     });
 </script>
 
